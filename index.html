@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Happy Birthday Mazarul & Nila</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* বাটনটিকে একদম মাঝখানে আনার জন্য CSS */
+      .center--line {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+      }
+
+      .surprise-btn {
+        padding: 18px 40px;
+        background-color: #f87b7c; /* থিমের সাথে মিল রেখে */
+        color: white;
+        font-size: 1.4rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(248, 123, 124, 0.4);
+        transition: all 0.3s ease;
+        font-family: sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .surprise-btn:hover {
+        transform: scale(1.1);
+        background-color: #f65a5b;
+        box-shadow: 0 8px 25px rgba(248, 123, 124, 0.6);
+      }
+
+      /* বেলুনগুলোকে বাটনের দুই পাশে রাখার জন্য সামান্য অ্যাডজাস্টমেন্ট (যদি প্রয়োজন হয়) */
+      #bl--left { left: 10%; position: absolute; }
+      #bl--right { right: 10%; position: absolute; }
+    </style>
+  </head>
+  <body>
+    <!-- স্লাইড ১ -->
+    <div class="first--slide">
+      <div class="slide--content">
+        <h1>hello</h1>
+        <h2>Dear Mazarul & Nila</h2>
+        <span class="top"></span>
+        <span class="right"></span>
+        <span class="bottom"></span>
+        <span class="left"></span>
+      </div>
+
+      <div class="slide--content--one">
+        <h1 class="first">today</h1>
+        <h2 class="first">is</h2>
+        <h2 class="second">your</h2>
+        <h1 class="second">special day</h1>
+        <div class="circle--stuff">
+           <!-- আপনার অরিজিনাল SVG কনফেটি কোডটি এখানে থাকবে -->
+        </div>
+      </div>
+    </div>
+
+    <!-- স্লাইড ২ -->
+    <div class="second--canvas">
+      <div class="content">
+        <h2>let's</h2>
+        <h2>celebrate</h2>
+      </div>
+      <div class="canvas--remove"></div>
+    </div>
+
+    <!-- স্লাইড ৩ (যেখানে বাটনটি থাকবে) -->
+    <div class="third--canvas">
+      <!-- ব্যাকগ্রাউন্ড ইমেজ আগের মতোই থাকছে -->
+      <div class="star--bg">
+        <img src="park.png" alt="" id="b1" />
+        <img src="park.png" alt="" id="b2" />
+      </div>
+
+      <!-- মাঝখানের লাইন যেখানে বেলুন ও বাটন থাকবে -->
+      <div class="center--line">
+        <img src="balloons.png" id="bl--right" alt="" />
+        <img src="balloons.png" id="bl--left" alt="" />
+        
+        <!-- বাটনটি এখন একদম মাঝখানে থাকবে -->
+        <button class="surprise-btn" onclick="window.location.href='happy_birthday_maju.html'">
+          Click for Surprise
+        </button>
+      </div>
+
+      <!-- গিফট বক্সগুলো আগের মতোই থাকছে -->
+      <img src="gift.png" alt="" id="gf1" />
+      <img src="gift.png" alt="" id="gf2" />
+      <img src="gift.png" alt="" id="gf3" />
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

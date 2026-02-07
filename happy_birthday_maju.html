@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazarul & Nila | The Infinite Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@200;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --deep-space: #020205;
+            --starlight: #ffffff;
+            --nila-pink: #ff0077;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            background-color: var(--deep-space);
+            color: #fff; font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Cinematic Background with Moving Stars */
+        #universe {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        .phase {
+            display: none; height: 100vh; width: 100%;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; position: relative; z-index: 10;
+        }
+        .active { display: flex; animation: sceneTransition 2s ease-in-out; }
+
+        @keyframes sceneTransition {
+            0% { opacity: 0; filter: brightness(0) blur(20px); transform: scale(1.1); }
+            100% { opacity: 1; filter: brightness(1) blur(0); transform: scale(1); }
+        }
+
+        /* Hero Text Styles */
+        .glow-text {
+            font-family: 'Cinzel', serif; font-size: clamp(2rem, 8vw, 5rem);
+            letter-spacing: 15px; text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+
+        /* Glass Message Box */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 20px;
+            max-width: 600px; width: 85%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .cta-btn {
+            margin-top: 30px; padding: 12px 35px;
+            background: transparent; border: 1px solid var(--gold);
+            color: var(--gold); border-radius: 2px;
+            text-transform: uppercase; letter-spacing: 5px;
+            cursor: pointer; transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .cta-btn:hover {
+            background: var(--gold); color: #000; letter-spacing: 8px;
+        }
+
+        /* Final Page Unique Elements */
+        .cosmic-wish {
+            font-family: 'Cinzel', serif; font-size: 1.8rem;
+            color: var(--gold); margin-bottom: 30px;
+            animation: pulse 3s infinite;
+        }
+        
+        .unique-message {
+            font-size: 1.1rem; line-height: 2; font-weight: 200;
+            max-width: 700px; padding: 0 20px; color: #ced4da;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Bottom to Top Floating Text */
+        #drifting-text {
+            position: fixed; bottom: -100px; width: 100%; text-align: center;
+            font-family: 'Cinzel', serif; font-size: 2.2rem;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            transition: 10s linear; z-index: 100; font-weight: bold;
+        }
+
+        canvas#fireworks { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 50; }
+
+        .arrow-nav { display: flex; gap: 50px; margin-top: 20px; font-size: 2rem; color: var(--gold); }
+        .arrow { cursor: pointer; transition: 0.3s; }
+        .arrow:hover { color: #fff; transform: translateY(-5px); }
+
+    </style>
+</head>
+<body>
+
+    <div id="universe"></div>
+    <canvas id="fireworks"></canvas>
+
+    <!-- Phase 1 -->
+    <div id="p1" class="phase active">
+        <p style="letter-spacing: 12px; font-weight: 200; opacity: 0.6;">INITIATING BIRTHDAY SEQUENCE</p>
+        <h1 class="glow-text">MAZARUL</h1>
+        <button class="cta-btn" onclick="goTo(2)">Enter Orbit</button>
+    </div>
+
+    <!-- Phase 2 -->
+    <div id="p2" class="phase">
+        <div class="glass-container">
+            <h2 id="msg-t" style="font-family: 'Cinzel'; color: var(--gold); letter-spacing: 3px;"></h2>
+            <p id="msg-c" style="min-height: 100px;"></p>
+            <div class="arrow-nav" style="justify-content: center;">
+                <span class="arrow" onclick="navMsg(-1)">&#8592;</span>
+                <span class="arrow" onclick="navMsg(1)">&#8594;</span>
+            </div>
+            <button id="final-lock" class="cta-btn" style="display:none; margin-top: 20px; border-color: var(--nila-pink); color: var(--nila-pink);" onclick="goTo(3)">Access Infinity</button>
+        </div>
+    </div>
+
+    <!-- Phase 3: The Unique Finale -->
+    <div id="p3" class="phase">
+        <div style="z-index: 200;">
+            <h2 class="cosmic-wish">A LOVE WRITTEN IN THE STARS</h2>
+            <h1 class="glow-text" style="font-size: clamp(1.5rem, 6vw, 3.5rem);">MAZARUL & NILA</h1>
+            
+            <div class="unique-message">
+                "মহাকালের এই অন্তহীন যাত্রায় তোমাদের দুজনের পথচলা হোক ধ্রুবতারার মতো চিরস্থায়ী। মাজারুল, তোমার জীবনের প্রতিটি অধ্যায় যেন সাফল্যের সোনালী অক্ষরে লেখা হয়, আর নিলা যেন সেই গল্পের সবচেয়ে সুন্দর অনুপ্রেরণা হয়ে পাশে থাকে। তোমাদের এই স্বর্গীয় বন্ধন সময়ের সীমা ছাড়িয়ে এক নতুন ইতিহাস গড়ুক।"
+            </div>
+
+            <button class="cta-btn" style="margin-top: 40px;" onclick="location.reload()">Reset Journey</button>
+        </div>
+    </div>
+
+    <h1 id="drifting-text">HAPPY BIRTHDAY MAZARUL NILA</h1>
+
+    <script>
+        // Starry Background Engine
+        function createStars() {
+            const container = document.getElementById('universe');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.background = '#fff';
+                star.style.borderRadius = '50%';
+                star.style.opacity = Math.random();
+                star.style.animation = `twinkle ${Math.random() * 5 + 2}s infinite`;
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        function goTo(n) {
+            document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+            if(n === 2) navMsg(0);
+            if(n === 3) {
+                startFireworks();
+                document.getElementById('drifting-text').style.bottom = '90%';
+            }
+        }
+
+        const data = [
+            { t: "THE SOUL", c: "মাজারুল, তুই এমন একজন যার স্বপ্নগুলো সীমানা ছাড়িয়ে যায়। তোর এই বিশেষ দিনটি হোক এক নতুন দিগন্তের শুরু।" },
+            { t: "THE LEGACY", c: "সাফল্য তোর পিছু ছাড়বে না, কারণ তোর সংকল্প অটুট। সামনের দিনগুলো হোক তোর জীবনের শ্রেষ্ঠ সময়।" },
+            { t: "THE HARMONY", c: "তোর এবং নিলার জুটির মাঝে যে মায়া আছে, তা যেন আজীবন অটুট থাকে। তোদের ভালোবাসা হোক পৃথিবীর জন্য এক উদাহরণ।" }
+        ];
+
+        let idx = 0;
+        function navMsg(d) {
+            idx += d;
+            if(idx < 0) idx = 0;
+            if(idx >= data.length) {
+                idx = data.length - 1;
+                document.getElementById('final-lock').style.display = 'inline-block';
+            }
+            document.getElementById('msg-t').innerText = data[idx].t;
+            document.getElementById('msg-c').innerText = data[idx].c;
+        }
+
+        // Realistic Particles Fireworks
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        function startFireworks() {
+            setInterval(() => {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height * 0.6;
+                const colors = ['#d4af37', '#ffffff', '#ff0077', '#00d2ff'];
+                for(let i=0; i<40; i++) {
+                    particles.push({
+                        x, y,
+                        dx: (Math.random()-0.5)*10,
+                        dy: (Math.random()-0.5)*10,
+                        size: Math.random()*2,
+                        color: colors[Math.floor(Math.random()*colors.colors)],
+                        life: 1
+                    });
+                }
+            }, 400);
+            update();
+        }
+
+        function update() {
+            ctx.fillStyle = 'rgba(2, 2, 5, 0.2)';
+            ctx.fillRect(0,0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.dx; p.y += p.dy; p.dy += 0.05; p.life -= 0.01;
+                ctx.fillStyle = '#d4af37';
+                ctx.globalAlpha = p.life;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+                if(p.life <= 0) particles.splice(i,1);
+            });
+            requestAnimationFrame(update);
+        }
+    </script>
+</body>
+</html>
